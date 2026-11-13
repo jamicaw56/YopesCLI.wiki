@@ -32,6 +32,20 @@ provider's environment variable (for example `OPENROUTER_API_KEY`) or skip the
 key. Provider logos from models.dev are rasterised, cached on disk, and drawn
 above the connect list.
 
+## Anthropic and Google Gemini (New / Not Field-Tested)
+
+Native protocol support is now included for Anthropic and Google Gemini via models.dev
+catalog discovery or CLI configuration:
+
+> **Notice**: Anthropic and Gemini endpoints are newly supported and currently **not fully field-tested**.
+
+- **Anthropic**: Uses `/v1/messages` format with `x-api-key` auth. Supports streaming deltas,
+  thinking/reasoning (`/effort`), and tool calling. Defaults to `https://api.anthropic.com/v1`.
+  Environment key: `ANTHROPIC_API_KEY`.
+- **Google Gemini**: Uses native `:streamGenerateContent` format with `x-goog-api-key` auth.
+  Supports streaming deltas, thoughts, and function calling. Defaults to
+  `https://generativelanguage.googleapis.com/v1beta`. Environment key: `GEMINI_API_KEY` or `GOOGLE_API_KEY`.
+
 ## Key storage
 
 - API keys are stored **per endpoint** and reused across connections, so

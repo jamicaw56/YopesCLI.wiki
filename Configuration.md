@@ -7,11 +7,13 @@ either, yopes uses the saved `/connect` connection.
 
 | CLI | Environment | Default |
 | --- | --- | --- |
-| `--provider openai\|ollama` | `YOPES_PROVIDER` | Saved `/connect` connection, `openai` when `OPENAI_API_KEY` is set, otherwise unconfigured (run `/connect`) |
+| `--provider openai\|ollama\|anthropic\|gemini` | `YOPES_PROVIDER` | Saved `/connect` connection, inferred when an API key is set, otherwise unconfigured (run `/connect`) |
 | `--model <name>` | `YOPES_MODEL` | Provider-specific |
-| `--base-url <url>` | `YOPES_BASE_URL`, then `OPENAI_BASE_URL` or `OLLAMA_BASE_URL` | Provider-specific, or the endpoint saved by `/connect` |
+| `--base-url <url>` | `YOPES_BASE_URL`, then provider-specific (`OPENAI_BASE_URL`, `OLLAMA_BASE_URL`, `ANTHROPIC_BASE_URL`, `GEMINI_BASE_URL`) | Provider-specific, or the endpoint saved by `/connect` |
 | `--session <path>` | `YOPES_SESSION` | Platform-local application data directory |
 | `--system-prompt <text>` | `YOPES_SYSTEM_PROMPT` | Nothing, unless set with `/system` |
+
+> **Note**: Anthropic and Google Gemini native endpoints are newly supported and not yet fully field-tested.
 
 Use `--no-save` for an ephemeral session. Session writes happen after
 submitted prompts and completed, stopped, or failed responses — not for every
