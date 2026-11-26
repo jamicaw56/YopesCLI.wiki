@@ -32,7 +32,8 @@
 | Key | Action |
 | --- | --- |
 | `/` | Open the command palette |
-| `Tab` / `Shift+Tab` | Move down / up the palette, or complete the selected row |
+| `Tab` | Complete the selected palette row; otherwise cycle mode |
+| `Shift+Tab` | Move up in an open palette; otherwise cycle permission |
 | `↑ ↓` | Move through the palette, scroll the conversation or a diff |
 | `PgUp` / `PgDn` | Scroll one page |
 | `End` | Jump to the newest message |
@@ -60,7 +61,8 @@
 | `Alt+←` / `Alt+→` | Previous / next tab |
 | `Alt+1` … `Alt+9` | Jump to a tab |
 | `Ctrl+P` | Fold / unfold the Progress panel |
-| `Ctrl+C` / `Ctrl+Q` | Save and quit |
+| `Ctrl+C` | Copies the selection or the composer text; with nothing in the composer it stops the reply, then saves and quits |
+| `Ctrl+Q` | Save and quit at once |
 
 ## Panels
 

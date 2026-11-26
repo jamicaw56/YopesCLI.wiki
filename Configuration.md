@@ -11,7 +11,7 @@ enough to start.
 | `--provider openai\|ollama\|anthropic\|gemini` | `YOPES_PROVIDER` | Saved connection; inferred from an API key when one is set; otherwise unconfigured (run `/provider connect`) |
 | `--model <name>` | `YOPES_MODEL` | The endpoint's saved model |
 | `--base-url <url>` | `YOPES_BASE_URL`, then `OPENAI_BASE_URL` / `OLLAMA_BASE_URL` / `ANTHROPIC_BASE_URL` / `GEMINI_BASE_URL` | The endpoint saved by `/provider connect` |
-| `--session <path>` | `YOPES_SESSION` | Newest file in `~/.yopes/sessions/` |
+| `--session <path>` | `YOPES_SESSION` | A new file in `~/.yopes/sessions/` per start |
 | `--resume`, `-r` | — | Continue the most recent session, including a turn cut off mid-stream |
 | `--no-save` | — | Load nothing, save nothing |
 | `--system-prompt <text>` | `YOPES_SYSTEM_PROMPT` | Nothing, unless `/set system` set one |

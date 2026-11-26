@@ -10,12 +10,14 @@ a new session never reuses a file.
 
 | Flag | Effect |
 | --- | --- |
-| `--session <path>` | Use that file instead of the newest in the sessions directory |
+| `--session <path>` | Read and write that file instead of a new one |
 | `--resume` / `-r` | Continue the most recent session, including a turn that was cut off mid-stream |
 | `--no-save` | Ephemeral: nothing is loaded and nothing is written |
 
-Writes happen after a submitted prompt and after a reply finishes, stops, or
-fails — not for every streamed token.
+A plain `yopes` start begins a new session file; old ones are opened from the
+browser (`Alt+H`) or the `/session` picker. Writes happen after a submitted
+prompt and after a reply finishes, stops, or fails — not for every streamed
+token.
 
 ## Finding and naming
 

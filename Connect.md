@@ -16,17 +16,22 @@ Three fields, one line each; `Tab` / `↑` / `↓` move between them.
    kind: `bearer` (default), `jwt`, `x-api-key`, `none`.
 
 `Enter` on **Done** saves the provider, fetches its models, and drops you into
-the model list. Pick one, then optionally set its context window from the preset
-picker. `a` in the model list adds another model and `r` renames the provider;
-both stay reachable later.
+the model list. Pick one; `Tab` on a model opens its context window presets. The
+list also carries action rows: add a model (`a` jumps straight there), edit the
+endpoint, rename the provider, change the token, set a separate models URL,
+refetch the list, remove the provider. `d` or `Del` deletes the highlighted
+model.
+
+In the provider list, `F2` renames a saved provider and `Ctrl+D` (or `Del`)
+disconnects it.
 
 Reconnecting a saved endpoint pre-fills its name, URL, auth and models. Re-enter
 the token to change it; choosing `none` removes the stored secret.
 
 ## Providers without a token
 
-`--provider openai|ollama|anthropic|gemini` plus an environment key is enough to
-start without `/provider connect`:
+`--provider openai|ollama|anthropic|gemini` plus an environment key (where one is
+needed) is enough to start without `/provider connect`:
 
 | Backend | Default base URL | Key variable |
 | --- | --- | --- |
@@ -59,12 +64,12 @@ provider; `/set tools` says so when you try.
 
 ## Switching and forgetting
 
-- `/models [name]` opens the model picker over every saved model of the active
+- `/models [name]` opens the picker over every model of every connected
   endpoint, or switches straight to a named one. The choice is saved with the
   connection.
 - `/provider disconnect [name]` forgets a provider's key and model list. With no
-  name it disconnects the active endpoint. No secrets are left behind, and an
-  empty hand means connecting again from scratch.
+  name it disconnects the active endpoint, so the next start asks for a
+  connection again.
 
 ## Discord and other keys
 
