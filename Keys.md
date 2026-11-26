@@ -1,41 +1,74 @@
 # Keys
 
-## Input
+`F1` (or `/help`) shows this map inside the app, scrollable with `↑↓`, `PgUp` /
+`PgDn` and the wheel.
+
+## Composer
 
 | Key | Action |
 | --- | --- |
-| `Enter` | Send the current message, or run the selected palette command |
+| `Enter` | Send the message, run the selected palette row, or run the pending tool |
 | `Alt+Enter` / `Shift+Enter` | Insert a newline |
 | `Ctrl+U` | Clear the composer |
 | `Ctrl+W` | Delete the previous word |
-| `Ctrl+A` / `Ctrl+E` | Move to start / end |
-| `Ctrl+V` | Paste: an image attaches to the next message, or text inserts into the composer |
+| `Ctrl+A` / `Ctrl+E` | Move to the start / end of the line |
+| `Ctrl+V` | Paste: an image attaches to the next message, text inserts |
+| `Ctrl+G` | Grab an image from the clipboard |
+| Right-click | Paste an image or text |
+| `@path` | Complete a workspace path and attach the file to the message |
+| `v` on an empty composer | Toggle unified / side-by-side diffs |
+| `Esc` while a selection exists | Clear the selection |
 
-## Palette and navigation
-
-| Key | Action |
-| --- | --- |
-| `/` | Open the command palette below the conversation |
-| `Tab` | Complete the selected palette command |
-| `Up` / `Down` | Move through the palette, or scroll the conversation |
-| `PageUp` / `PageDown` | Scroll one page |
-| `End` | Jump to the latest message |
-| `F1` | Toggle help (scrollable with `↑↓`/`PgUp`/`PgDn` and the mouse wheel) |
-
-## Tool approval
+## Modes
 
 | Key | Action |
 | --- | --- |
-| `Esc` | Close the palette, stop streaming, deny a pending tool, or close help |
-| `Enter` | Run the pending tool when the approval dialog is open |
-| `a` | Always allow the pending tool for this session |
-| `v` | Toggle unified / side-by-side diffs (approval dialog, or an empty composer) |
+| `Tab` | Cycle mode: `build` → `plan` → `chat` (also completes a palette row) |
+| `Shift+Tab` | Cycle permission: `on` → `yolo` → `ask` |
+| `/set tools dangerous` | Drops every approval prompt, `computer_use` included — typed on purpose, never in the key cycle |
 
-## Session
+## Palette and scrolling
 
 | Key | Action |
 | --- | --- |
-| `Ctrl+N` | Start a new session |
-| `Ctrl+C` / `Ctrl+Q` | Quit |
+| `/` | Open the command palette |
+| `Tab` / `Shift+Tab` | Move down / up the palette, or complete the selected row |
+| `↑ ↓` | Move through the palette, scroll the conversation or a diff |
+| `PgUp` / `PgDn` | Scroll one page |
+| `End` | Jump to the newest message |
+| Wheel | Scroll anywhere, the help overlay included |
+| `F1` | Toggle help |
 
-Mouse wheel scrolling is supported everywhere.
+## Approval dialogs
+
+| Key | Action |
+| --- | --- |
+| `Enter` | Run the pending tool |
+| `a` | Always allow that tool for this session |
+| `v` | Toggle unified / side-by-side diff |
+| `Esc` | Deny the tool |
+
+## Sessions and tabs
+
+| Key | Action |
+| --- | --- |
+| `Ctrl+N` | New session |
+| `Ctrl+R` | Rename this session |
+| `Alt+H` | Browse saved sessions |
+| `Ctrl+T` | New tab |
+| `Alt+W` | Close tab |
+| `Alt+←` / `Alt+→` | Previous / next tab |
+| `Alt+1` … `Alt+9` | Jump to a tab |
+| `Ctrl+P` | Fold / unfold the Progress panel |
+| `Ctrl+C` / `Ctrl+Q` | Save and quit |
+
+## Panels
+
+| Key | Action |
+| --- | --- |
+| `Esc` | Close the palette, help, a picker or a stats panel |
+| `Esc` while streaming | Stop the reply |
+| `Esc` while a tool runs | Interrupt the tool, the `/run` command, and this session's subagents |
+| Click / run in the sidebar | Open a subagent's response in the viewer |
+| `q` / `Esc` in a viewer | Close it |
+| `Enter` on a picker row | Choose it |

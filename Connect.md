@@ -1,69 +1,73 @@
 # Connect
 
-Run `/connect` to pick a provider and model.
+`/provider connect` opens the only provider list YopesCLI has: **Add custom
+API** plus every endpoint you saved earlier. There is no bundled provider
+catalog — you connect the endpoint you already pay for.
 
-## Fasfas AI (preferred)
+## Add custom API
 
-**Fasfas AI** sits above everything under a `preferred` divider — a temporary
-promotion that may be removed in a future release. Choosing it shows the notice
-to get a key: join the [Discord](https://discord.gg/vvndVbBZRe), then press
-`Enter`, paste your Fasfas key, and yopes fetches the available models from
-`https://ai.coffeevps.com/v1/models` with OpenAI-compatible bearer auth.
+Three fields, one line each; `Tab` / `↑` / `↓` move between them.
 
-## Custom endpoints
+1. **name** — what the list calls it (any label you like).
+2. **completion URL** — the full `/chat/completions` URL or the base URL, e.g.
+   `https://api.example.com/v1`. The models list is fetched from
+   `<endpoint>/models` unless you later set a different models URL.
+3. **token** — the secret. On this field `←` / `→` cycles the authorization
+   kind: `bearer` (default), `jwt`, `x-api-key`, `none`.
 
-**Custom** sits below it, separated by a divider. Choose it to connect any
-OpenAI-compatible endpoint:
+`Enter` on **Done** saves the provider, fetches its models, and drops you into
+the model list. Pick one, then optionally set its context window from the preset
+picker. `a` in the model list adds another model and `r` renames the provider;
+both stay reachable later.
 
-1. Enter the completion endpoint — a base URL or the full `/chat/completions`
-   URL, for example `https://api.example.com/v1`.
-2. Choose the authorization type: `Bearer token`, `x-api-key`, or `No auth`.
-3. Enter the token when the authorization type requires one.
-4. Enter a model ID and an optional display name. On the model list press `a`
-   to add another model, then choose the model to use and save.
+Reconnecting a saved endpoint pre-fills its name, URL, auth and models. Re-enter
+the token to change it; choosing `none` removes the stored secret.
 
-Custom setup remains available when models.dev cannot be reached.
+## Providers without a token
 
-## models.dev providers
+`--provider openai|ollama|anthropic|gemini` plus an environment key is enough to
+start without `/provider connect`:
 
-Pick a provider, then a model. Keep typing to search; use `Up` / `Down` and
-`Enter` to choose. When prompted for an API key, press `Enter` to use the
-provider's environment variable (for example `OPENROUTER_API_KEY`) or skip the
-key. Provider logos from models.dev are rasterised, cached on disk, and drawn
-above the connect list.
+| Backend | Default base URL | Key variable |
+| --- | --- | --- |
+| `openai` | `https://api.openai.com/v1` | `OPENAI_API_KEY` |
+| `ollama` | `http://localhost:11434` | none |
+| `anthropic` | `https://api.anthropic.com/v1` | `ANTHROPIC_API_KEY` |
+| `gemini` | `https://generativelanguage.googleapis.com/v1beta` | `GEMINI_API_KEY` or `GOOGLE_API_KEY` |
 
-## Anthropic and Google Gemini (New / Not Field-Tested)
+Anthropic (`/v1/messages`, `x-api-key`) and Gemini
+(`:streamGenerateContent`, `x-goog-api-key`) speak their native protocols:
+streaming deltas, thinking where `/set effort` applies, and tool calls. Both are
+newer than the OpenAI path — file bugs rather than assuming the difference is
+your endpoint.
 
-Native protocol support is now included for Anthropic and Google Gemini via models.dev
-catalog discovery or CLI configuration:
-
-> **Notice**: Anthropic and Gemini endpoints are newly supported and currently **not fully field-tested**.
-
-- **Anthropic**: Uses `/v1/messages` format with `x-api-key` auth. Supports streaming deltas,
-  thinking/reasoning (`/effort`), and tool calling. Defaults to `https://api.anthropic.com/v1`.
-  Environment key: `ANTHROPIC_API_KEY`.
-- **Google Gemini**: Uses native `:streamGenerateContent` format with `x-goog-api-key` auth.
-  Supports streaming deltas, thoughts, and function calling. Defaults to
-  `https://generativelanguage.googleapis.com/v1beta`. Environment key: `GEMINI_API_KEY` or `GOOGLE_API_KEY`.
+Ollama keeps the tools off, because tools need an OpenAI, Anthropic or Gemini
+provider; `/set tools` says so when you try.
 
 ## Key storage
 
-- API keys are stored **per endpoint** and reused across connections, so
-  connecting a second time never asks for the key again. This covers models.dev
-  providers, custom endpoints, and Fasfas.
-- After entering a key or token you can set an encryption password: the secret
-  is sealed with Argon2id + XChaCha20-Poly1305 before it is written to disk.
-  Press `Enter` to store it without encryption. Encrypted secrets prompt for
-  the password when yopes starts.
-- Reconnecting a custom endpoint pre-fills its endpoint, authorization, and
-  models. Re-enter the token to update it; choosing `No auth` removes the
-  saved secret.
-- Keys are never written to the session file. Secrets live in the platform
-  configuration directory (`%APPDATA%\Yopes\Yopes\config\config.json` on
-  Windows), sealed in the credential store.
-- A "Change API key" row in the catalog model list re-enters a stored key.
+- Keys are stored **per endpoint**, keyed by base URL, in
+  `~/.yopes/config.json` under `provider_keys`. A second connection to the same
+  endpoint never asks for the key again.
+- After a token you are offered an encryption password. With one, the secret is
+  sealed with Argon2id + XChaCha20-Poly1305 (16-byte salt, 24-byte nonce) before
+  it touches disk, and yopes asks for the password when it starts. `Enter`
+  stores it unencrypted instead.
+- Keys never appear in session files, and `/export` never includes them.
+- Configs from older builds in the per-OS application directory are copied into
+  `~/.yopes/` once, so an upgrade keeps the connection.
 
-## Disconnecting
+## Switching and forgetting
 
-`/disconnect [name]` forgets a provider's stored key and model list. When it
-matches the active connection, the active connection is reset too.
+- `/models [name]` opens the model picker over every saved model of the active
+  endpoint, or switches straight to a named one. The choice is saved with the
+  connection.
+- `/provider disconnect [name]` forgets a provider's key and model list. With no
+  name it disconnects the active endpoint. No secrets are left behind, and an
+  empty hand means connecting again from scratch.
+
+## Discord and other keys
+
+`/set discord <application id>` also lives in `config.json`, not in the
+credential store. `TAVILY_API_KEY` (environment or `tavily_api_key` in the file)
+upgrades `web_search` from DuckDuckGo to Tavily.
