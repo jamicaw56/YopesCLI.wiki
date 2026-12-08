@@ -81,7 +81,9 @@ One file. Never contains session history; keys live here or in nothing.
 | `secret` | Legacy single-key field, still read when `provider_keys` has no entry for the endpoint |
 | `system_prompt` | Text appended to the built-in prompt |
 | `auto_compact` | Summarize older turns when the context fills (default `true`) |
-| `theme` | A palette name or `auto` |
+| `theme` | A palette name, `auto`, or `rgb` |
+| `motion` | `auto`, `full`, `calm` or `still`: the pinned animation level |
+| `border` | `rounded`, `square`, `double` or `thick`: the frame every panel draws |
 | `permission` | `on`, `yolo` or `ask`; `dangerous` is never saved |
 | `diff_sides` | Side-by-side diffs when `true` |
 | `reasoning_effort` | `low`, `medium`, `high`, `xhigh`, or absent for the provider default |
