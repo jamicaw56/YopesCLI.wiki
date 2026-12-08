@@ -1,15 +1,27 @@
 # Themes
 
-`/set theme <name>` picks one of thirteen palettes, or `auto`. The choice is
+`/set theme <name>` picks one of thirteen palettes, `auto`, or `rgb`. The choice is
 saved in `~/.yopes/config.json` and applies everywhere, tabs and panels included.
 
 | Names |
 | --- |
-| `dark` (default), `midnight`, `nord`, `gruvbox`, `dracula`, `tokyo`, `rose`, `catppuccin`, `one-dark`, `solarized`, `everforest`, `kanagawa`, `light` |
+| `dark` (default), `auto`, `rgb`, `midnight`, `nord`, `gruvbox`, `dracula`, `tokyo`, `rose`, `catppuccin`, `one-dark`, `solarized`, `everforest`, `kanagawa`, `light` |
 
 Each palette defines `muted`, `dim`, `accent`, `accent2`, `error`, `added`,
 `removed`, `warning`, `text` and `code`, so diffs, badges and the composer all
 follow the theme. `dark` keeps `text` as the terminal default.
+
+
+## `rgb`
+
+`/set theme rgb` is the rainbow: every UI role takes its own point on the hue
+wheel and the wheel turns one step per frame, so the accents, rules, diffs,
+badges and the composer all glow and cycle instead of holding a color. Text and
+`dim` keep a low saturation, so a rainbow screen is still a readable one, and a
+color you painted in `/settings` → Customize still wins over the role it was set
+on. The walk needs frames, so it keeps the idle ticker running; at animation
+level `still` the palette holds the hue it is on. Any other theme name leaves
+the mode.
 
 ## `auto`
 
@@ -47,3 +59,22 @@ mode, the second the mode and model, with the pixel-Y icon as the large image.
   as the art asset named `yopes_logo` first, or Discord refuses the whole card.
 
 `/settings` toggles the same switch with the arrow keys.
+
+## Frame style
+
+`/set border rounded|square|double|thick` changes the frame every panel is drawn
+with — the prompt band, the modals, the pickers, the pickers' lists — so the
+window shapes match the rest of your setup. `rounded` is the default.
+
+## Animation level
+
+The decoration governor drops animation on its own when frames get expensive: a
+slow terminal keeps the wash and loses the moving parts, and the level comes back
+once frames are cheap again. `/set motion` pins it instead:
+
+| Value | What moves |
+| --- | --- |
+| `auto` | The governor decides (default) |
+| `full` | Everything animates |
+| `calm` | The wash stays, the moving parts hold still |
+| `still` | A flat backdrop and no per-frame color work |
