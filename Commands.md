@@ -38,18 +38,18 @@ than a dozen one-word entries.
 | `theme` | `auto`, `rgb`, plus thirteen palettes — see [Themes](Themes) |
 | `border` | `rounded`, `square`, `double`, `thick` — the frame every panel draws |
 | `motion` | `auto` (the frame-cost governor decides), `full`, `calm`, `still` |
-| `weather` | `<city>` to make theme `auto` follow the forecast, `off` to stop |
-| `system` | `<text>` appends to the built-in prompt; `off` removes it |
+| `weather` | a city to make theme `auto` follow the forecast, `off` to stop |
+| `system` | prompt text to append to the built-in prompt; `off` removes it |
 | `compact` | `on`, `off`, or `now` for one immediate compaction |
 | `effort` | `off`, `none`, `low`, `medium`, `high`, `xhigh` — sent as `reasoning_effort` |
 | `discord` | `on`, `off`, or an application id for Rich Presence |
 | `music` | `on`, `off` — the yt-dlp sidebar |
-| `chat-endpoint` | `<url>` for chat mode, `default` for the provider's own base |
-| `image-endpoint` | `<url>` for `/generate`, `default` for `<base>/images/generations` |
+| `chat-endpoint` | a URL for chat mode, `default` for the provider's own base |
+| `image-endpoint` | a URL for `/generate`, `default` for the provider's own route |
 | `http2` | `on`, `off` — off forces HTTP/1.1 |
-| `proxy` | `<url>`, `off` — `off` hands the choice back to `HTTPS_PROXY` |
-| `ca` | `<path.pem>`, `off` — an extra root bundle |
-| `header` | `<Name: Value>`, `<Name> off`, `off` — headers on provider requests only |
+| `proxy` | a proxy URL, `off` for the environment's own `HTTPS_PROXY` |
+| `ca` | a PEM path, `off` — an extra root bundle |
+| `header` | `Name: Value` to set one, `Name off` to remove it, `off` for all |
 
 Bare `/set` prints one line with every setting and its current value.
 
